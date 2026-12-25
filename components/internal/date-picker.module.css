@@ -1,0 +1,171 @@
+@layer components {
+  .combined, .body, .actions, .columns, .timeBar {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .combined { gap: .5rem; flex-wrap: wrap; }
+  .trigger[data-slot], .timeTrigger[data-slot] {
+    max-width: 100%;
+    min-width: 0;
+    gap: .5rem;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .trigger[data-slot] { justify-content: flex-start; text-align: start; }
+  .value { line-height: 1.35; white-space: normal; text-wrap: balance; }
+  .placeholder { color: var(--muted-foreground); }
+  .chevron { margin-inline-start: auto; color: var(--muted-foreground); transition: transform 150ms ease; }
+  .trigger[data-state="open"] .chevron { transform: rotate(180deg); }
+  .trigger[data-state="open"], .timeTrigger[data-state="open"] { border-color: var(--muted-foreground); }
+  .trigger[aria-invalid="true"] { border-color: var(--destructive); }
+  .panel[role], .timePanel[role] {
+    width: max-content;
+    padding: 0;
+    border-radius: var(--radius-2xl);
+    max-width: min(var(--radix-popover-content-available-width), calc(100vw - 1.5rem));
+    max-height: min(var(--radix-popover-content-available-height), calc(100dvh - 1.5rem));
+    overscroll-behavior: contain;
+    transform-origin: var(--radix-popover-content-transform-origin);
+    animation: openPicker .14s ease-out;
+    box-shadow: 0 2px 5px rgb(0 0 0 / .04), 0 10px 36px rgb(0 0 0 / .12);
+  }
+  @keyframes openPicker { from { opacity: 0; transform: scale(.975); } }
+  .body { align-items: stretch; }
+  .presets { display: flex; flex-direction: column; gap: .125rem; padding: .5rem; border-inline-end: 1px solid var(--border); }
+  .presets button[data-slot] { justify-content: space-between; border-radius: var(--radius-md); gap: .75rem; min-width: 8.5rem; }
+  .presets [aria-pressed="true"] { font-weight: 600; background: var(--accent); }
+  .grid { padding: .75rem; font-variant-numeric: tabular-nums; }
+  .grid :global(.rdp-months) { position: relative; display: flex; gap: 1.5rem; }
+  .grid :global(.rdp-month) { width: min(15.75rem, calc(100vw - 3.25rem)); }
+  .grid :global(.rdp-month_caption), .grid :global(.rdp-caption_label) {
+    display: flex; justify-content: center; align-items: center; gap: .25rem;
+    font-size: .875rem; font-weight: 600;
+  }
+  .grid :global(.rdp-month_caption) { min-height: 2rem; margin-bottom: .25rem; }
+  .grid :global(.rdp-month):has(.chooser) table,
+  .grid:has(.chooser) :global(.rdp-nav) { display: none; }
+  .grid :global(.rdp-month_caption) > button { max-width: calc(100% - 4rem); font-weight: 600; }
+  .chooser { width: 100%; }
+  .year { display: flex; align-items: center; justify-content: space-between; }
+  .year [role="combobox"] { width: auto; gap: .25rem; font-weight: 600; box-shadow: none; }
+  .year button:dir(rtl):not([role="combobox"]) svg { transform: scaleX(-1); }
+  .years[role="listbox"] {
+    min-width: 6rem; max-height: min(12.5rem, var(--radix-select-content-available-height));
+    font-variant-numeric: tabular-nums;
+  }
+  .months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; margin-top: .5rem; }
+  .months button { padding-inline: .25rem; }
+  .grid :global(.rdp-nav) {
+    position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; pointer-events: none; z-index: 1;
+  }
+  .grid nav button {
+    display: grid; place-items: center; width: 2rem; height: 2rem;
+    pointer-events: auto; color: var(--foreground); border-radius: 100%;
+  }
+  .grid table { border-collapse: separate; border-spacing: 0 .125rem; table-layout: fixed; width: 100%; }
+  .grid th { height: 1.875rem; font-weight: 400; color: var(--muted-foreground); font-size: .75rem; text-align: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .grid :global(.rdp-weeks) { animation: showDays .14s ease-out; }
+    .grid nav button:active, .grid td button:enabled:active { transform: scale(.94); }
+    .grid nav button, .grid td button { transition: transform .12s ease, background-color .12s ease, box-shadow .12s ease; }
+  }
+  @keyframes showDays { from { opacity: .55; transform: translateY(2px); } }
+  .grid td { text-align: center; padding: 0; font-size: .875rem; vertical-align: middle; }
+  .grid td button {
+    display: grid; place-items: center; position: relative; color: inherit;
+    margin: auto; width: 100%; aspect-ratio: 1; border-radius: 50%;
+    line-height: 1;
+  }
+  .grid :global(.rdp-outside) { color: var(--muted-foreground); }
+  .grid :global(.rdp-today) button::after {
+    content: ""; position:absolute; inset: auto auto .24rem; width: .2rem; height: .2rem; border-radius: 50%; background: currentColor;
+  }
+  .grid :is(button:disabled, button[aria-disabled="true"]) { opacity: .36; cursor: not-allowed; }
+  .grid :is(:global(.rdp-range_start), :global(.rdp-range_middle), :global(.rdp-range_end)):not([data-hidden]) { background: var(--accent); }
+  .grid td:first-child { border-start-start-radius: var(--radius-xs); border-end-start-radius: var(--radius-xs); }
+  .grid td:last-child { border-start-end-radius: var(--radius-xs); border-end-end-radius: var(--radius-xs); }
+  .grid td:global(.rdp-range_start) { border-start-start-radius: 100px; border-end-start-radius: 100px; }
+  .grid td:global(.rdp-range_end) { border-start-end-radius: 100px; border-end-end-radius: 100px; }
+  .grid :global(.rdp-selected):not(:global(.rdp-range_middle)) button {
+    background: var(--primary); color: var(--primary-foreground); font-weight: 600;
+  }
+  .grid td:global(.rdp-range_start):global(.rdp-range_end) { background: transparent; }
+  .grid button:focus-visible {
+    outline: 2px solid var(--ring); outline-offset: 1px; z-index: 1;
+  }
+  .actions {
+    position: sticky; bottom: 0; background: var(--popover); z-index: 2;
+    justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    border-top: 1px solid var(--border); padding: .5rem .75rem;
+  }
+  .zone, .columnName { color: var(--muted-foreground); font-size: .8125rem; }
+  .zone { flex: 1; text-align: center; }
+  .error { padding: 0 .875rem .75rem; color: var(--destructive); max-width: 22rem; }
+  .timeBar { padding: .75rem; gap: .75rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .timeBar label { display: flex; align-items: center; gap: .5rem; min-width: min(10rem,100%); flex: 1; font-size: .875rem; font-weight: 500; }
+  .timeBar input { min-height: 2.25rem; font-weight: 400; font-size: .875rem; }
+  .columns { padding: .5rem; align-items: start; gap: .25rem; }
+  .columns > div { flex: 1; min-width: 0; width: 4.25rem; }
+  .columnName { padding: .375rem 0; text-align:center; }
+  .column[role] {
+    display: flex; position: relative; flex-direction: column; gap: .125rem; padding: .25rem;
+    height: min(12rem,40dvh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  }
+  .column button[role] {
+    display: grid; width: 100%; height: 2rem; border: none; border-radius: var(--radius-md);
+    font-variant-numeric: tabular-nums; outline-offset: -2px;
+  }
+  .column button[role]::before { content: none; }
+  .column button[aria-checked="true"] { color: var(--primary-foreground); background: var(--primary); font-weight: 500; }
+  @media (hover: hover) {
+    .grid td button:enabled:hover { box-shadow: inset 0 0 0 1px var(--primary); }
+    .grid nav button:not([aria-disabled]):hover,
+    .column button[aria-checked="false"]:hover { background: var(--accent); }
+    .trigger[data-slot]:enabled:hover, .timeTrigger[data-slot]:enabled:hover { background: var(--accent); }
+  }
+  @media (width >= 48rem) {
+    .panel:has(.timeBar) .grid { padding-block: .5rem; }
+    .panel:has(.timeBar) .grid :global(.rdp-month) {
+      width: clamp(13.125rem, calc((var(--radix-popover-content-available-height) - 11.125rem) * 7 / 6), 15.75rem);
+    }
+    .panel:has(.timeBar) .grid th { height: 1.5rem; }
+    .panel:has(.timeBar) .grid :global(.rdp-month_caption) { margin-bottom: 0; }
+    .timeBar { padding: .5rem .75rem; }
+    .timeBar label { white-space: nowrap; }
+    .timeBar input { flex: 1; padding: .25rem .375rem; }
+  }
+  @media (width < 48rem) {
+    .body { flex-direction: column; }
+    .presets { flex-direction: row; flex-wrap: wrap; border-inline-end: 0; border-bottom: 1px solid var(--border); }
+    .presets button[data-slot] { min-width: 0; padding: .25rem .5rem; gap: .25rem; flex: auto; justify-content: center; }
+    .timeBar { padding-block: .5rem; gap: .5rem; }
+    .panel:has(.timeBar) .grid td button { max-width: 2.25rem; }
+    .actions { gap: .375rem; padding: .375rem .5rem; }
+    .actions .zone { min-width: 4rem; }
+    .timeBar label { min-width: 100%; justify-content: space-between; }
+    .timeBar input {
+      padding-inline: .5rem; width: min(70%, 11rem);
+      font-size: 1rem; scroll-margin-bottom: 4rem;
+    }
+    /* A short viewport can fit a calendar even when neither side of the trigger can. */
+    .panel[data-side="top"], .panel[data-side="bottom"] { max-height: calc(100dvh - 1.5rem); }
+    .panel[data-side="top"] { translate: 0 max(0px, 100% - var(--radix-popover-content-available-height)); }
+    .panel[data-side="bottom"] { translate: 0 min(0px, var(--radix-popover-content-available-height) - 100%); }
+    .grid { padding-block: .5rem; }
+    .grid th { height: 1.5rem; }
+    .grid table { scroll-margin-block: .5rem 3.5rem; }
+    .grid td button { scroll-margin-block: .3rem 3.5rem; }
+    .panel[role] { width: min(20rem,calc(100vw - 1.5rem)); }
+    .grid :global(.rdp-month) { width: 100%; }
+    .column button[role] { height: 2.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel[role], .timePanel[role] { animation: none; }
+    .grid td button, .trigger[data-slot], .chevron, .timeTrigger[data-slot] { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .grid [aria-selected=true] button, .column button[aria-checked="true"] { border: 2px solid Highlight; }
+    .grid button:focus-visible { outline-color: Highlight; }
+  }
+}

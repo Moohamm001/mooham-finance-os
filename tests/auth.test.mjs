@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {authenticate} from '../lib/auth.ts';
+const pass='synthetic-local-test-password-98765';
+assert.equal(await authenticate('Basic '+btoa('owner:'+pass),pass),true);
+assert.equal(await authenticate('Basic '+btoa('owner:'+pass),undefined),false);
+assert.equal(await authenticate('Basic '+btoa('owner:short'),'short'),false);
+assert.equal(await authenticate('Basic '+btoa('other:'+pass),pass),false);
+assert.equal(await authenticate('Basic '+btoa('owner:wrong'),pass),false);
+assert.equal(await authenticate('Basic invalid!!',pass),false);
+assert.equal(await authenticate(null,pass),false);
+console.log('7 authentication tests passed');
